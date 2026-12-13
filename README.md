@@ -77,7 +77,7 @@ Weakest subgroups: the sunny stations (Hyderabad, Khuzdar, Quetta, Karachi; reca
 | Tooba Inamullah | 80129 | Individual submission (solo work approved by the instructor): dataset selection and data contract, data preparation and SQL, modelling and evaluation, test suite, dashboard, documentation, notebook |
 
 ## AI assistance (course policy disclosure)
-Claude (Anthropic) was used to help choose and inspect the dataset and to write the pipeline code, tests, dashboard, notebook and first drafts of the documentation. I ran every step on the real data, checked the outputs, and can explain every file, SQL query, test and design decision.
+Claude (Anthropic) was used to help choose and inspect the dataset and to write the pipeline code, tests,  notebook . I ran every step on the real data, checked the outputs, and can explain every file, SQL query, test and design decision.
 
 ## Data credit
 Data obtained from the World Bank via ENERGYDATA.info, under a project funded by the Energy Sector Management Assistance Program (ESMAP). *Pakistan - Solar Radiation Measurement Data*, 2017. Licence: CC BY 4.0.
