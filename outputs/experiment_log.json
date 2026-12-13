@@ -1,0 +1,540 @@
+[
+  {
+    "timestamp_utc": "2026-12-13T10:22:51+00:00",
+    "seed": 42,
+    "task": "next-day station GHI < 3.5 kWh/m2 (poor solar day)",
+    "split_protocol": "chronological, 1-day label embargo",
+    "split_info": {
+      "train": {
+        "start": "2014-10-17",
+        "end": "2015-12-30",
+        "last_label_date": "2015-12-31",
+        "rows": 2715,
+        "poor_day_rate": 0.25340699815837936
+      },
+      "val": {
+        "start": "2016-01-01",
+        "end": "2016-08-30",
+        "last_label_date": "2016-08-31",
+        "rows": 2121,
+        "poor_day_rate": 0.13814238566713813
+      },
+      "test": {
+        "start": "2016-09-01",
+        "end": "2017-04-29",
+        "last_label_date": "2017-04-30",
+        "rows": 2139,
+        "poor_day_rate": 0.21785881252921926
+      }
+    },
+    "cost_weights": {
+      "FN": 3.0,
+      "FP": 1.0
+    },
+    "models": {
+      "persistence_rule": {
+        "params": {
+          "rule": "energy_today < 3.5"
+        },
+        "metrics": {
+          "val": {
+            "n": 2121,
+            "positives": 293,
+            "prevalence": 0.13814238566713813,
+            "threshold": 0.5,
+            "accuracy": 0.9000471475719001,
+            "precision": 0.6363636363636364,
+            "recall": 0.6450511945392492,
+            "f1": 0.640677966101695,
+            "cost": 420.0,
+            "tp": 189,
+            "fp": 108,
+            "tn": 1720,
+            "fn": 104,
+            "roc_auc": 0.792985115869187,
+            "pr_auc": 0.45952059857375305
+          },
+          "test": {
+            "n": 2139,
+            "positives": 466,
+            "prevalence": 0.21785881252921926,
+            "threshold": 0.5,
+            "accuracy": 0.9022907900888265,
+            "precision": 0.7763440860215054,
+            "recall": 0.7746781115879828,
+            "f1": 0.7755102040816327,
+            "cost": 419.0,
+            "tp": 361,
+            "fp": 104,
+            "tn": 1569,
+            "fn": 105,
+            "roc_auc": 0.8562571669715168,
+            "pr_auc": 0.6505051295479216
+          }
+        }
+      },
+      "logistic_regression": {
+        "params": {
+          "max_iter": 2000,
+          "threshold": 0.31
+        },
+        "metrics": {
+          "val": {
+            "n": 2121,
+            "positives": 293,
+            "prevalence": 0.13814238566713813,
+            "threshold": 0.31,
+            "accuracy": 0.8915605846298915,
+            "precision": 0.5897435897435898,
+            "recall": 0.7064846416382252,
+            "f1": 0.6428571428571428,
+            "cost": 402.0,
+            "tp": 207,
+            "fp": 144,
+            "tn": 1684,
+            "fn": 86,
+            "roc_auc": 0.8909380811196332,
+            "pr_auc": 0.6433009865020703
+          },
+          "test": {
+            "n": 2139,
+            "positives": 466,
+            "prevalence": 0.21785881252921926,
+            "threshold": 0.31,
+            "accuracy": 0.8644226273959794,
+            "precision": 0.6396825396825396,
+            "recall": 0.8648068669527897,
+            "f1": 0.7354014598540145,
+            "cost": 416.0,
+            "tp": 403,
+            "fp": 227,
+            "tn": 1446,
+            "fn": 63,
+            "roc_auc": 0.934902734416086,
+            "pr_auc": 0.8451938678926235
+          }
+        }
+      },
+      "hist_gradient_boosting": {
+        "params": {
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "max_iter": 300,
+          "threshold": 0.33
+        },
+        "tuning_on_val": [
+          {
+            "params": {
+              "learning_rate": 0.05,
+              "max_depth": 3,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.7189989984671256
+          },
+          {
+            "params": {
+              "learning_rate": 0.05,
+              "max_depth": 6,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.7071129612661691
+          },
+          {
+            "params": {
+              "learning_rate": 0.05,
+              "max_depth": null,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.7076636289578145
+          },
+          {
+            "params": {
+              "learning_rate": 0.1,
+              "max_depth": 3,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.7054949380584685
+          },
+          {
+            "params": {
+              "learning_rate": 0.1,
+              "max_depth": 6,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.6997131700904854
+          },
+          {
+            "params": {
+              "learning_rate": 0.1,
+              "max_depth": null,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.6899399066926889
+          }
+        ],
+        "metrics": {
+          "val": {
+            "n": 2121,
+            "positives": 293,
+            "prevalence": 0.13814238566713813,
+            "threshold": 0.33,
+            "accuracy": 0.9047619047619048,
+            "precision": 0.6501650165016502,
+            "recall": 0.6723549488054608,
+            "f1": 0.6610738255033557,
+            "cost": 394.0,
+            "tp": 197,
+            "fp": 106,
+            "tn": 1722,
+            "fn": 96,
+            "roc_auc": 0.891742780113666,
+            "pr_auc": 0.7189989984671256
+          },
+          "test": {
+            "n": 2139,
+            "positives": 466,
+            "prevalence": 0.21785881252921926,
+            "threshold": 0.33,
+            "accuracy": 0.8971482000935016,
+            "precision": 0.7294776119402985,
+            "recall": 0.8390557939914163,
+            "f1": 0.7804391217564869,
+            "cost": 370.0,
+            "tp": 391,
+            "fp": 145,
+            "tn": 1528,
+            "fn": 75,
+            "roc_auc": 0.9455900197276101,
+            "pr_auc": 0.8665621177683904
+          }
+        }
+      }
+    },
+    "selected_model": "hist_gradient_boosting",
+    "permutation_importance_val_top10": [
+      {
+        "feature": "energy_kwh",
+        "importance_mean": 0.26532,
+        "importance_std": 0.01267
+      },
+      {
+        "feature": "target_doy_cos",
+        "importance_mean": 0.09152,
+        "importance_std": 0.01268
+      },
+      {
+        "feature": "peak_ghi",
+        "importance_mean": 0.02763,
+        "importance_std": 0.0038
+      },
+      {
+        "feature": "energy_roll7",
+        "importance_mean": 0.01741,
+        "importance_std": 0.00402
+      },
+      {
+        "feature": "temp_mean",
+        "importance_mean": 0.01578,
+        "importance_std": 0.00264
+      },
+      {
+        "feature": "pressure_mean",
+        "importance_mean": 0.01117,
+        "importance_std": 0.00543
+      },
+      {
+        "feature": "midday_ghi_cv",
+        "importance_mean": 0.00871,
+        "importance_std": 0.00219
+      },
+      {
+        "feature": "station_name",
+        "importance_mean": 0.00524,
+        "importance_std": 0.00366
+      },
+      {
+        "feature": "energy_lag1",
+        "importance_mean": 0.00477,
+        "importance_std": 0.00087
+      },
+      {
+        "feature": "gust_max",
+        "importance_mean": 0.0043,
+        "importance_std": 0.00377
+      }
+    ],
+    "raw_data_sha256": "d017875106e6fc296c8af18e7b24e1fdb5a325c00f579e0cb704dbd11e2c993b",
+    "features_sha256": "a7a5a07f2194b7943693d3a3b8996ff5fb1416007394034ae4477563365a3d41",
+    "sklearn_version": "1.9.1",
+    "pandas_version": "3.0.5"
+  },
+  {
+    "timestamp_utc": "2026-12-13T11:55:00+00:00",
+    "seed": 42,
+    "task": "next-day station GHI < 3.5 kWh/m2 (poor solar day)",
+    "split_protocol": "chronological, 1-day label embargo",
+    "split_info": {
+      "train": {
+        "start": "2014-10-17",
+        "end": "2015-12-30",
+        "last_label_date": "2015-12-31",
+        "rows": 2715,
+        "poor_day_rate": 0.25340699815837936
+      },
+      "val": {
+        "start": "2016-01-01",
+        "end": "2016-08-30",
+        "last_label_date": "2016-08-31",
+        "rows": 2121,
+        "poor_day_rate": 0.13814238566713813
+      },
+      "test": {
+        "start": "2016-09-01",
+        "end": "2017-04-29",
+        "last_label_date": "2017-04-30",
+        "rows": 2139,
+        "poor_day_rate": 0.21785881252921926
+      }
+    },
+    "cost_weights": {
+      "FN": 3.0,
+      "FP": 1.0
+    },
+    "models": {
+      "persistence_rule": {
+        "params": {
+          "rule": "energy_today < 3.5"
+        },
+        "metrics": {
+          "val": {
+            "n": 2121,
+            "positives": 293,
+            "prevalence": 0.13814238566713813,
+            "threshold": 0.5,
+            "accuracy": 0.9000471475719001,
+            "precision": 0.6363636363636364,
+            "recall": 0.6450511945392492,
+            "f1": 0.640677966101695,
+            "cost": 420.0,
+            "tp": 189,
+            "fp": 108,
+            "tn": 1720,
+            "fn": 104,
+            "roc_auc": 0.792985115869187,
+            "pr_auc": 0.45952059857375305
+          },
+          "test": {
+            "n": 2139,
+            "positives": 466,
+            "prevalence": 0.21785881252921926,
+            "threshold": 0.5,
+            "accuracy": 0.9022907900888265,
+            "precision": 0.7763440860215054,
+            "recall": 0.7746781115879828,
+            "f1": 0.7755102040816327,
+            "cost": 419.0,
+            "tp": 361,
+            "fp": 104,
+            "tn": 1569,
+            "fn": 105,
+            "roc_auc": 0.8562571669715168,
+            "pr_auc": 0.6505051295479216
+          }
+        }
+      },
+      "logistic_regression": {
+        "params": {
+          "max_iter": 2000,
+          "threshold": 0.31
+        },
+        "metrics": {
+          "val": {
+            "n": 2121,
+            "positives": 293,
+            "prevalence": 0.13814238566713813,
+            "threshold": 0.31,
+            "accuracy": 0.8915605846298915,
+            "precision": 0.5897435897435898,
+            "recall": 0.7064846416382252,
+            "f1": 0.6428571428571428,
+            "cost": 402.0,
+            "tp": 207,
+            "fp": 144,
+            "tn": 1684,
+            "fn": 86,
+            "roc_auc": 0.8909380811196332,
+            "pr_auc": 0.6433009865020703
+          },
+          "test": {
+            "n": 2139,
+            "positives": 466,
+            "prevalence": 0.21785881252921926,
+            "threshold": 0.31,
+            "accuracy": 0.8644226273959794,
+            "precision": 0.6396825396825396,
+            "recall": 0.8648068669527897,
+            "f1": 0.7354014598540145,
+            "cost": 416.0,
+            "tp": 403,
+            "fp": 227,
+            "tn": 1446,
+            "fn": 63,
+            "roc_auc": 0.934902734416086,
+            "pr_auc": 0.8451938678926235
+          }
+        }
+      },
+      "hist_gradient_boosting": {
+        "params": {
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "max_iter": 300,
+          "threshold": 0.32
+        },
+        "tuning_on_val": [
+          {
+            "params": {
+              "learning_rate": 0.05,
+              "max_depth": 3,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.7184820230862602
+          },
+          {
+            "params": {
+              "learning_rate": 0.05,
+              "max_depth": 6,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.7065751085998246
+          },
+          {
+            "params": {
+              "learning_rate": 0.05,
+              "max_depth": null,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.708280363630062
+          },
+          {
+            "params": {
+              "learning_rate": 0.1,
+              "max_depth": 3,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.7113816255730431
+          },
+          {
+            "params": {
+              "learning_rate": 0.1,
+              "max_depth": 6,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.6949203516332813
+          },
+          {
+            "params": {
+              "learning_rate": 0.1,
+              "max_depth": null,
+              "max_iter": 300
+            },
+            "val_pr_auc": 0.69289630034186
+          }
+        ],
+        "metrics": {
+          "val": {
+            "n": 2121,
+            "positives": 293,
+            "prevalence": 0.13814238566713813,
+            "threshold": 0.32,
+            "accuracy": 0.9028760018859029,
+            "precision": 0.6426229508196721,
+            "recall": 0.6689419795221843,
+            "f1": 0.6555183946488294,
+            "cost": 400.0,
+            "tp": 196,
+            "fp": 109,
+            "tn": 1719,
+            "fn": 97,
+            "roc_auc": 0.892976900844654,
+            "pr_auc": 0.7184820230862602
+          },
+          "test": {
+            "n": 2139,
+            "positives": 466,
+            "prevalence": 0.21785881252921926,
+            "threshold": 0.32,
+            "accuracy": 0.8976157082748948,
+            "precision": 0.7299813780260708,
+            "recall": 0.8412017167381974,
+            "f1": 0.7816550348953141,
+            "cost": 367.0,
+            "tp": 392,
+            "fp": 145,
+            "tn": 1528,
+            "fn": 74,
+            "roc_auc": 0.9457131569563555,
+            "pr_auc": 0.865685651466276
+          }
+        }
+      }
+    },
+    "selected_model": "hist_gradient_boosting",
+    "permutation_importance_val_top10": [
+      {
+        "feature": "energy_kwh",
+        "importance_mean": 0.26449,
+        "importance_std": 0.01213
+      },
+      {
+        "feature": "target_doy_cos",
+        "importance_mean": 0.10969,
+        "importance_std": 0.01164
+      },
+      {
+        "feature": "peak_ghi",
+        "importance_mean": 0.02571,
+        "importance_std": 0.00342
+      },
+      {
+        "feature": "temp_mean",
+        "importance_mean": 0.01459,
+        "importance_std": 0.0027
+      },
+      {
+        "feature": "energy_roll7",
+        "importance_mean": 0.01397,
+        "importance_std": 0.0044
+      },
+      {
+        "feature": "pressure_mean",
+        "importance_mean": 0.0138,
+        "importance_std": 0.00553
+      },
+      {
+        "feature": "midday_ghi_cv",
+        "importance_mean": 0.00989,
+        "importance_std": 0.00177
+      },
+      {
+        "feature": "station_name",
+        "importance_mean": 0.00615,
+        "importance_std": 0.00426
+      },
+      {
+        "feature": "energy_roll3",
+        "importance_mean": 0.00515,
+        "importance_std": 0.00076
+      },
+      {
+        "feature": "target_doy_sin",
+        "importance_mean": 0.00333,
+        "importance_std": 0.0025
+      }
+    ],
+    "raw_data_sha256": "d017875106e6fc296c8af18e7b24e1fdb5a325c00f579e0cb704dbd11e2c993b",
+    "features_sha256": "133d8a8463df366ac33c7d2be3098c94157cf55260dd86631454d8f49dd4b5ff",
+    "sklearn_version": "1.7.2",
+    "pandas_version": "2.3.3"
+  }
+]

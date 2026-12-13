@@ -1,0 +1,96 @@
+{
+  "created_at_utc": "2026-12-13T11:55:18+00:00",
+  "optional_column_absent": {
+    "ghi_rsi": [
+      "bahawalpur",
+      "islamabad"
+    ]
+  },
+  "raw_data_sha256": "d017875106e6fc296c8af18e7b24e1fdb5a325c00f579e0cb704dbd11e2c993b",
+  "raw_rows_per_station": {
+    "bahawalpur": 133421,
+    "hyderabad": 106594,
+    "islamabad": 132258,
+    "karachi": 106473,
+    "khuzdar": 84432,
+    "lahore": 132695,
+    "multan": 132981,
+    "peshawar": 108192,
+    "quetta": 85150
+  },
+  "raw_rows": 1022196,
+  "rows_dropped_bad_time": 0,
+  "missing_code_values": {
+    "ghi_pyr": 12411,
+    "dni": 41037,
+    "dhi": 41037,
+    "air_temperature": 12412,
+    "relative_humidity": 12412,
+    "wind_speed": 12412,
+    "wind_speed_of_gust": 12412,
+    "wind_from_direction_st_dev": 12412,
+    "wind_from_direction": 12412,
+    "barometric_pressure": 12412,
+    "sensor_cleaning": 12412,
+    "ghi_rsi": 268540
+  },
+  "unparseable_values_set_to_nan": {
+    "ghi_pyr": 0,
+    "dni": 0,
+    "dhi": 0,
+    "air_temperature": 0,
+    "relative_humidity": 0,
+    "wind_speed": 0,
+    "wind_speed_of_gust": 0,
+    "wind_from_direction_st_dev": 0,
+    "wind_from_direction": 0,
+    "barometric_pressure": 0,
+    "sensor_cleaning": 0,
+    "ghi_rsi": 0
+  },
+  "out_of_bounds_set_to_nan": {
+    "ghi_pyr": 0,
+    "ghi_rsi": 0,
+    "dni": 0,
+    "dhi": 0,
+    "air_temperature": 0,
+    "relative_humidity": 0,
+    "wind_speed": 0,
+    "wind_speed_of_gust": 0,
+    "wind_from_direction": 0,
+    "wind_from_direction_st_dev": 0,
+    "barometric_pressure": 13,
+    "sensor_cleaning": 0
+  },
+  "comment_flags": {
+    "flag_power_failure": 12274,
+    "flag_tracker_down": 28522,
+    "flag_maintenance": 544,
+    "flag_not_cleaned": 13818,
+    "flag_dni_dhi_modeled": 303
+  },
+  "comment_rows_unrecognised": 0,
+  "dni_dhi_modeled_set_to_nan": 303,
+  "rows_after_contract": 1022196,
+  "duplicate_station_time_removed": 0,
+  "rows_after_dedupe": 1022196,
+  "orphan_readings_station_not_in_reference": 0,
+  "daily_rows_expected": 7113,
+  "daily_rows_after_join": 7113,
+  "feature_rows": 7113,
+  "days_with_energy": 6993,
+  "feature_rows_with_label": 6993,
+  "feature_rows_without_label": 120,
+  "poor_day_rate": 0.20763620763620763,
+  "date_min": "2014-10-17",
+  "date_max": "2017-05-01",
+  "contract_checks": {
+    "required_columns_present": true,
+    "primary_key_station_date_unique": true,
+    "every_station_in_reference_table": true,
+    "energy_only_for_complete_days": true,
+    "label_missing_when_tomorrow_missing": true,
+    "no_missing_code_text_left": true,
+    "feature_values_within_bounds": true
+  }
+}
